@@ -1,0 +1,8 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Type=Application
+Name=Supermercado Pro
+Comment=Sistema de gestão de supermercado
+Exec=/home/ateliepao/Documentos/meuprograma/iniciar.sh
+Terminal=false
+StartupNotify=false

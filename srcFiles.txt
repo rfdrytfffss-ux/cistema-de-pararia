@@ -1,0 +1,14 @@
+C:\Users\admin\Documents\trae_projects\meuprograma\src\SupermarketProApp.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\model\Client.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\model\Product.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\model\Sale.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\model\SaleItem.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\model\User.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\service\SupermarketService.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\util\BackupManager.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\util\DatabaseManager.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\view\InventoryView.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\view\MainView.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\view\PDVView.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\view\SalesReportView.java
+C:\Users\admin\Documents\trae_projects\meuprograma\src\view\UserManagementView.java

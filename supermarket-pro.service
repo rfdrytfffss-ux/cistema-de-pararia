@@ -1,0 +1,14 @@
+[Unit]
+Description=Supermercado Pro - Sistema de Gestão
+After=network.target
+
+[Service]
+Type=simple
+User=ateliepao
+WorkingDirectory=/home/ateliepao/Documentos/meuprograma
+ExecStart=/usr/bin/java -cp bin SupermarketProApp
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

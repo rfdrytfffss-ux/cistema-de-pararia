@@ -1,0 +1,17 @@
+C:\Users\admin\Desktop\sistema\meuprograma\src\ShowLowStock.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\SupermarketProApp.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\model\Client.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\model\Product.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\model\Sale.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\model\SaleItem.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\model\User.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\service\SupermarketService.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\util\BackupManager.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\util\DatabaseManager.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\util\GeneratePlaceholderLogo.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\view\InventoryView.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\view\LoginView.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\view\MainView.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\view\PDVView.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\view\SalesReportView.java
+C:\Users\admin\Desktop\sistema\meuprograma\src\view\UserManagementView.java
