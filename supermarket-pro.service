@@ -1,14 +1,16 @@
 [Unit]
 Description=Supermercado Pro - Sistema de Gestão
-After=network.target
+After=network.target graphical.target
 
 [Service]
 Type=simple
-User=ateliepao
-WorkingDirectory=/home/ateliepao/Documentos/meuprograma
-ExecStart=/usr/bin/java -cp bin SupermarketProApp
+User=adeliedo
+WorkingDirectory=/home/adeliedo/Documentos/meuprograma
+ExecStart=/bin/bash /home/adeliedo/Documentos/meuprograma/Iniciar.sh
 Restart=always
 RestartSec=10
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/adeliedo/.Xauthority
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=graphical.target

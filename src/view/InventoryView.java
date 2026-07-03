@@ -65,17 +65,15 @@ public class InventoryView extends JPanel {
         toolbar.setBackground(new Color(240, 240, 240));
         toolbar.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, Color.GRAY));
 
-        JButton newBtn = addToolbarButton(toolbar, "➕ Para Cadastrar Produto", e -> startNewProductRegistration());
+        JButton newBtn = addToolbarButton(toolbar, "➕ Cadastrar Novo Produto", e -> openProductRegistrationDialog());
+        JButton searchBtn = addToolbarButton(toolbar, "🔍 Buscar Produtos", e -> openProductSearchDialog());
         JButton saveBtn = addToolbarButton(toolbar, "✔️ Salvar", e -> saveProduct());
         JButton clearBtn = addToolbarButton(toolbar, "🧹 Limpar", e -> clearForm());
-        JButton editBtn = addToolbarButton(toolbar, "📝 Editar", e -> editProduct());
         JButton deleteBtn = addToolbarButton(toolbar, "❌ Excluir", e -> deleteProduct());
-        addToolbarButton(toolbar, "🔄 Atualizar", e -> updateTable());
 
         if (!isAdmin) {
             newBtn.setEnabled(false);
             saveBtn.setEnabled(false);
-            editBtn.setEnabled(false);
             deleteBtn.setEnabled(false);
             clearBtn.setEnabled(false);
             JLabel info = new JLabel("Apenas ADMIN pode alterar produtos", SwingConstants.CENTER);
@@ -88,43 +86,67 @@ public class InventoryView extends JPanel {
     }
 
     private JButton addToolbarButton(JPanel toolbar, String text, java.awt.event.ActionListener al) {
-        JButton btn = new JButton(text) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                Graphics2D g2d = (Graphics2D) g;
-                g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2d.setColor(new Color(30, 58, 138));
-                int s = 12;
-                if (text.contains("Salvar")) {
-                    g2d.fillRect(5, 8, s, s);
-                    g2d.setColor(Color.WHITE);
-                    g2d.fillRect(7, 10, s-4, s-4);
-                } else if (text.contains("Limpar")) {
-                    g2d.drawOval(5, 8, s, s);
-                    g2d.drawLine(5, 8, 5+s, 8+s);
-                } else if (text.contains("Editar")) {
-                    g2d.drawRect(5, 8, s, s);
-                    g2d.fillRect(7, 10, 4, 4);
-                } else if (text.contains("Excluir")) {
-                    g2d.drawLine(5, 8, 5+s, 8+s);
-                    g2d.drawLine(5+s, 8, 5, 8+s);
-                } else if (text.contains("Atualizar")) {
-                    // Refresh icon (circular arrows)
-                    g2d.drawArc(4, 8, s, s, 30, 240);
-                    g2d.fillPolygon(new int[]{14, 10, 18}, new int[]{6, 12, 12}, 3);
-                } else if (text.contains("Cadastrar")) {
-                    g2d.drawLine(5, 13, 15, 13);
-                    g2d.drawLine(10, 8, 10, 18);
-                    g2d.drawRect(5, 8, s, s);
-                }
-            }
-        };
-        btn.setFont(new Font("Arial", Font.BOLD, 12));
-        btn.setBackground(Color.WHITE);
+        JButton btn = new JButton(text);
+        btn.setFont(new Font("Arial", Font.BOLD, 13));
         btn.setFocusPainted(false);
-        btn.setPreferredSize(new Dimension(100, 35));
+        btn.setBorderPainted(false);
+        btn.setPreferredSize(new Dimension(170, 40));
+        btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btn.addActionListener(al);
+
+        // Define cores baseado no tipo de botão
+        if (text.contains("Cadastrar")) {
+            btn.setBackground(new Color(76, 175, 80)); // Verde
+            btn.setForeground(Color.WHITE);
+        } else if (text.contains("Buscar")) {
+            btn.setBackground(new Color(33, 150, 243)); // Azul
+            btn.setForeground(Color.WHITE);
+        } else if (text.contains("Salvar")) {
+            btn.setBackground(new Color(56, 142, 60)); // Verde escuro
+            btn.setForeground(Color.WHITE);
+        } else if (text.contains("Limpar")) {
+            btn.setBackground(new Color(158, 158, 158)); // Cinza
+            btn.setForeground(Color.WHITE);
+        } else if (text.contains("Excluir")) {
+            btn.setBackground(new Color(244, 67, 54)); // Vermelho
+            btn.setForeground(Color.WHITE);
+        } else if (text.contains("Editar")) {
+            btn.setBackground(new Color(255, 152, 0)); // Laranja
+            btn.setForeground(Color.WHITE);
+        } else if (text.contains("Atualizar")) {
+            btn.setBackground(new Color(103, 58, 183)); // Roxo
+            btn.setForeground(Color.WHITE);
+        } else {
+            btn.setBackground(new Color(63, 81, 181)); // Azul índigo
+            btn.setForeground(Color.WHITE);
+        }
+
+        // Adiciona efeito hover
+        btn.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btn.setOpaque(true);
+                Color current = btn.getBackground();
+                btn.setBackground(new Color(
+                    Math.min(255, current.getRed() + 30),
+                    Math.min(255, current.getGreen() + 30),
+                    Math.min(255, current.getBlue() + 30)
+                ));
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btn.setOpaque(true);
+                Color current = btn.getBackground();
+                btn.setBackground(new Color(
+                    Math.max(0, current.getRed() - 30),
+                    Math.max(0, current.getGreen() - 30),
+                    Math.max(0, current.getBlue() - 30)
+                ));
+            }
+        });
+
+        btn.setOpaque(true);
         toolbar.add(btn);
         return btn;
     }
@@ -357,5 +379,21 @@ public class InventoryView extends JPanel {
         minStockField.setText("");
         locationField.setText("");
         weightedCheckBox.setSelected(false);
+    }
+
+    private void openProductRegistrationDialog() {
+        // Encontra o Frame pai
+        JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        ProductRegistrationDialog dialog = new ProductRegistrationDialog(parentFrame, service);
+        dialog.setVisible(true);
+        // Atualiza a tabela após fechar o diálogo
+        updateTable();
+    }
+
+    private void openProductSearchDialog() {
+        // Encontra o Frame pai
+        JFrame parentFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+        ProductSearchDialog dialog = new ProductSearchDialog(parentFrame, service);
+        dialog.setVisible(true);
     }
 }
