@@ -14,7 +14,7 @@ public class InventoryView extends JPanel {
     private SupermarketService service;
     private JTable table;
     private DefaultTableModel model;
-    private JTextField barField, nameField, catField, priceField, costPriceField, stockField, fabField, minStockField, locationField, searchField;
+    private JTextField barField, nameField, catField, priceField, costPriceField, stockField, fabField, minStockField, locationField;
     private JCheckBox weightedCheckBox;
     private Product selectedProduct;
     private boolean isAdmin;
@@ -36,30 +36,6 @@ public class InventoryView extends JPanel {
 
         // --- LISTA DE PRODUTOS ---
         JPanel tablePanel = new JPanel(new BorderLayout());
-        tablePanel.setBorder(new EmptyBorder(5, 5, 5, 5));
-
-        JPanel searchPanel = new JPanel(new BorderLayout(8, 0));
-        searchPanel.setBorder(new EmptyBorder(0, 0, 8, 0));
-        searchField = new JTextField();
-        searchField.setPreferredSize(new Dimension(0, 28));
-        searchField.putClientProperty("JTextField.placeholderText", "Buscar por código, nome ou categoria");
-        searchField.addActionListener(e -> applyProductFilter());
-
-        JButton searchBtn = new JButton("🔍 Buscar");
-        searchBtn.addActionListener(e -> applyProductFilter());
-
-        JButton editSelectedBtn = new JButton("✏️ Editar selecionado");
-        editSelectedBtn.addActionListener(e -> editProduct());
-
-        JPanel searchActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 5, 0));
-        searchActions.setOpaque(false);
-        searchActions.add(searchBtn);
-        searchActions.add(editSelectedBtn);
-
-        searchPanel.add(searchField, BorderLayout.CENTER);
-        searchPanel.add(searchActions, BorderLayout.EAST);
-        tablePanel.add(searchPanel, BorderLayout.NORTH);
-
         String[] cols = {"Cód. Barras", "Nome", "Categoria", "Preço", "Estoque", "Alerta"};
         model = new DefaultTableModel(cols, 0) {
             @Override
@@ -95,7 +71,6 @@ public class InventoryView extends JPanel {
         JButton editBtn = addToolbarButton(toolbar, "📝 Editar", e -> editProduct());
         JButton deleteBtn = addToolbarButton(toolbar, "❌ Excluir", e -> deleteProduct());
         addToolbarButton(toolbar, "🔄 Atualizar", e -> updateTable());
-        addToolbarButton(toolbar, "🔍 Busca em Janela", e -> openProductSearchWindow());
 
         if (!isAdmin) {
             newBtn.setEnabled(false);
@@ -244,16 +219,8 @@ public class InventoryView extends JPanel {
     }
 
     private void updateTable() {
-        updateTable("");
-    }
-
-    private void updateTable(String searchTerm) {
         model.setRowCount(0);
-        String term = searchTerm == null ? "" : searchTerm.trim().toLowerCase();
         for (Product p : service.getProducts()) {
-            if (!term.isEmpty() && !matchesSearch(p, term)) {
-                continue;
-            }
             String stockStr = p.isWeighted() ? String.format("%.3f kg", p.getStock()) : String.format("%.0f un", p.getStock());
             String alert = p.isLowStock() ? "⚠️ Baixo" : "";
             model.addRow(new Object[]{
@@ -261,16 +228,6 @@ public class InventoryView extends JPanel {
                 String.format("R$ %.2f", p.getPrice()), stockStr, alert
             });
         }
-    }
-
-    private boolean matchesSearch(Product p, String term) {
-        return p.getBarcode().toLowerCase().contains(term)
-            || p.getName().toLowerCase().contains(term)
-            || p.getCategory().toLowerCase().contains(term);
-    }
-
-    private void applyProductFilter() {
-        updateTable(searchField.getText());
     }
 
     private void selectProduct() {
@@ -400,24 +357,5 @@ public class InventoryView extends JPanel {
         minStockField.setText("");
         locationField.setText("");
         weightedCheckBox.setSelected(false);
-    }
-
-    private void openProductSearchWindow() {
-        JFrame parent = (JFrame) SwingUtilities.getWindowAncestor(this);
-        ProductSearchWindow searchWindow = new ProductSearchWindow(parent, service);
-        searchWindow.setVisible(true);
-        
-        Product selected = searchWindow.getSelectedProduct();
-        if (selected != null) {
-            selectedProduct = selected;
-            barField.setText(selectedProduct.getBarcode());
-            nameField.setText(selectedProduct.getName());
-            catField.setText(selectedProduct.getCategory());
-            priceField.setText(String.valueOf(selectedProduct.getPrice()));
-            costPriceField.setText(String.valueOf(selectedProduct.getCostPrice()));
-            stockField.setText(String.valueOf(selectedProduct.getStock()));
-            minStockField.setText(String.valueOf(selectedProduct.getMinStock()));
-            weightedCheckBox.setSelected(selectedProduct.isWeighted());
-        }
     }
 }
